@@ -4,23 +4,26 @@ print("Welcome to the Number Guessing Game!\nI'm thinking of a number between 1 
 print("  ")
 print("Please select the difficulty level:\n1. Easy (10 chances)\n2. Medium (5 chances)\n3. Hard (3 chances)")
 
-guess = 0
-level = ""
+
 
 def main():
-    player_difficulty = input()
+    guess = 0
+    level = ""
+    player_difficulty = int(input())
     if player_difficulty == 1:
         print("You have 10 chances")
         guess = 10
         level = "Easy"
-    if player_difficulty == 2:
+    elif player_difficulty == 2:
         print("You have 5 chances")
         guess = 5
         level = "Medium"
-    if player_difficulty == 3:
+    elif player_difficulty == 3:
         print("You have 3 chances")
         guess = 3
         level = "Hard"
+    elif type(player_difficulty) == str:
+        raise ValueError("Only input numbers please")
     else:
         raise ValueError("Choose between 1 and 3 please!")
 
@@ -29,18 +32,25 @@ def main():
 
     computer_choice = random.randint(1, 100)
 
-    player_input = input("Enter your Guess:" )
+    
     
     
 
     while guess > 0:
+        player_input = int(input("Enter your Guess:" ))
+        attempts_left = guess
+        attempts_used = 0
         if player_input < computer_choice:
-            return f"Incorrect! The number is greater than {player_input}."
+            print(f"Incorrect! The number is greater than {player_input}.")
+            attempts_left -= 1
+            attempts_used += 1
         elif player_input > computer_choice:
-            return f"Incorrect! The number is less than {player_input}."
+            print(f"Incorrect! The number is less than {player_input}.")
+            attempts_left -= 1
+            attempts_used += 1
         else:
-            return f"Congratulations! You guessed the correct number in {guess} attempts."
-        guess -= 1
+            return f"Congratulations! You guessed the correct number in {attempts_used} attempts."
+        
 
         if guess == 0:
             break
