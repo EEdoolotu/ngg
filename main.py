@@ -29,31 +29,28 @@ def main():
 
     print(f"Great! You have selected the {level} difficulty level.\nLet's start the game!")
 
-
     computer_choice = random.randint(1, 100)
-
     
-    
-    
-
-    while guess > 0:
+    attempts_left = guess
+    attempts_used = 0
+    while attempts_left > 0:
         player_input = int(input("Enter your Guess:" ))
-        attempts_left = guess
-        attempts_used = 0
+        attempts_left -= 1
+        attempts_used += 1
         if player_input < computer_choice:
             print(f"Incorrect! The number is greater than {player_input}.")
-            attempts_left -= 1
-            attempts_used += 1
         elif player_input > computer_choice:
             print(f"Incorrect! The number is less than {player_input}.")
-            attempts_left -= 1
-            attempts_used += 1
-        else:
-            return f"Congratulations! You guessed the correct number in {attempts_used} attempts."
+        elif player_input == computer_choice:
+            print(f"Congratulations! You guessed the correct number in {attempts_used} attempts.")
+            break
+
+    else:
+        print(f"You have used all your {attempts_used} attempts")
         
 
-        if guess == 0:
-            break
+    return 
+
 
     
    
