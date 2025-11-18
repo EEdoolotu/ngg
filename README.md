@@ -12,3 +12,5 @@ A CLI-based number guessing game with multiple difficulty levels, score tracking
 ```bash
 python3 main.py
 ```
+
+This is the project url: https://roadmap.sh/projects/number-guessing-game
